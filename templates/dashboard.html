@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - BusBook{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card bg-primary text-white text-center">
+            <div class="card-body">
+                <i class="fas fa-user fa-3x mb-3"></i>
+                <h3>Welcome, {{ username }}!</h3>
+                <p>Your trusted bus booking partner</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-search fa-3x mb-3" style="color: #3498db;"></i>
+                <h4>Search Buses</h4>
+                <p>Find the best buses for your journey</p>
+                <a href="{{ url_for('search_buses') }}" class="btn btn-primary">Search Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-ticket-alt fa-3x mb-3" style="color: #27ae60;"></i>
+                <h4>My Bookings</h4>
+                <p>View and manage your bookings</p>
+                <a href="{{ url_for('my_bookings') }}" class="btn btn-success">View Bookings</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4><i class="fas fa-info-circle"></i> Quick Tips</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check-circle text-success"></i> Book tickets at least 24 hours in advance for best prices</li>
+                    <li><i class="fas fa-check-circle text-success"></i> Cancel tickets up to 2 hours before departure</li>
+                    <li><i class="fas fa-check-circle text-success"></i> Carry a valid ID proof during travel</li>
+                    <li><i class="fas fa-check-circle text-success"></i> Reach the boarding point 30 minutes before departure</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

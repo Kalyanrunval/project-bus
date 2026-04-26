@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to BusBook{% endblock %}
+
+{% block content %}
+<div class="row min-vh-100 align-items-center">
+    <div class="col-md-6 mx-auto text-center">
+        <div class="card bg-dark text-white">
+            <div class="card-body p-5">
+                <i class="fas fa-bus fa-5x mb-4" style="color: #3498db;"></i>
+                <h1 class="display-4 mb-4">Welcome to BusBook</h1>
+                <p class="lead mb-4">Your journey begins here! Book bus tickets online with ease and comfort.</p>
+                {% if 'user_id' not in session %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('search_buses') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i> Search Buses
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

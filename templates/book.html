@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Book Ticket - BusBook{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3><i class="fas fa-ticket-alt"></i> Book Your Ticket</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>Bus Details:</h5>
+                    <p><strong>{{ bus.bus_name }}</strong> ({{ bus.bus_type }})<br>
+                    From: {{ bus.source_city }} → To: {{ bus.destination_city }}<br>
+                    Departure: {{ bus.departure_time.strftime('%Y-%m-%d %I:%M %p') }}<br>
+                    Arrival: {{ bus.arrival_time.strftime('%Y-%m-%d %I:%M %p') }}<br>
+                    Fare per seat: <strong>${{ "%.2f"|format(bus.fare) }}</strong><br>
+                    Available seats: <strong class="text-success">{{ bus.available_seats }}</strong></p>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="seats" class="form-label">Number of Seats to Book</label>
+                        <input type="number" class="form-control" id="seats" name="seats" 
+                               min="1" max="{{ bus.available_seats }}" required 
+                               onchange="calculateTotal()">
+                        <div class="form-text">Maximum {{ bus.available_seats }} seats available</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Total Amount</label>
+                        <h3 class="text-primary" id="totalAmount">$0.00</h3>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-check-circle"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function calculateTotal() {
+    let seats = document.getElementById('seats').value;
+    let fare = {{ bus.fare }};
+    let total = seats * fare;
+    document.getElementById('totalAmount').innerText = '$' + total.toFixed(2);
+}
+
+// Calculate on page load
+calculateTotal();
+</script>
+{% endblock %}

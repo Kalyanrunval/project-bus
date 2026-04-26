@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Search Buses - BusBook{% endblock %}
+
+{% block extra_css %}
+<style>
+    .bus-card {
+        transition: all 0.3s ease;
+        margin-bottom: 20px;
+    }
+    .bus-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .badge {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3><i class="fas fa-search"></i> Search Buses</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="source" class="form-label">From</label>
+                            <select class="form-select" id="source" name="source" required>
+                                <option value="">Select City</option>
+                                <option value="New York">New York</option>
+                                <option value="Boston">Boston</option>
+                                <option value="Washington DC">Washington DC</option>
+                                <option value="Chicago">Chicago</option>
+                                <option value="Detroit">Detroit</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="destination" class="form-label">To</label>
+                            <select class="form-select" id="destination" name="destination" required>
+                                <option value="">Select City</option>
+                                <option value="New York">New York</option>
+                                <option value="Boston">Boston</option>
+                                <option value="Washington DC">Washington DC</option>
+                                <option value="Chicago">Chicago</option>
+                                <option value="Detroit">Detroit</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="travel_date" class="form-label">Travel Date</label>
+                            <input type="date" class="form-control" id="travel_date" name="travel_date" required 
+                                   min="{{ datetime.now().strftime('%Y-%m-%d') }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search"></i> Search Buses
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if buses %}
+<div class="row mt-4">
+    <div class="col-12">
+        <h3 class="text-white mb-3">Available Buses ({{ buses|length }})</h3>
+        {% for bus in buses %}
+        <div class="card bus-card">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-3">
+                        <h4><i class="fas fa-bus"></i> {{ bus.bus_name }}</h4>
+                        <span class="badge bg-info">{{ bus.bus_type }}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-clock"></i> Departure: {{ bus.departure_time.strftime('%I:%M %p') }}<br>
+                        <i class="fas fa-flag-checkered"></i> Arrival: {{ bus.arrival_time.strftime('%I:%M %p') }}
+                    </div>
+                    <div class="col-md-2">
+                        <i class="fas fa-map-marker-alt"></i> {{ bus.source_city }} → {{ bus.destination_city }}
+                    </div>
+                    <div class="col-md-2">
+                        <h4 class="text-primary">${{ "%.2f"|format(bus.fare) }}</h4>
+                        <small>Available Seats: {{ bus.available_seats }}/{{ bus.total_seats }}</small>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="{{ url_for('book_ticket', bus_id=bus.bus_id) }}" class="btn btn-primary w-100">
+                            <i class="fas fa-ticket-alt"></i> Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
